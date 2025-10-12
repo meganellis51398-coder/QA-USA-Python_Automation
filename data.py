@@ -1,4 +1,4 @@
-URBAN_ROUTES_URL = ' https://cnt-07c46b11-659d-4a60-b5dd-4caf98c2a537.containerhub.tripleten-services.com'
+URBAN_ROUTES_URL = 'https://cnt-73bf6429-57e0-42de-a108-5b19f0303ff4.containerhub.tripleten-services.com/'
 
 ADDRESS_FROM = 'East 2nd Street, 601'
 ADDRESS_TO = '1300 1st St'
