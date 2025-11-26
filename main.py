@@ -3,24 +3,24 @@ import helpers
 from selenium import webdriver
 from pages import UrbanRoutesPage
 
-# URBAN_ROUTES_URL imports from data
-# Check if the server is running due to Urban Routes server expiring often
 
 class TestUrbanRoutes:
     @classmethod
     def setup_class(cls):
         from selenium.webdriver import DesiredCapabilities
-        capabilities = DesiredCapabilities.CHROME
+
+        capabilities = DesiredCapabilities.CHROME.copy()
         capabilities["goog:loggingPrefs"] = {'performance': 'ALL'}
-        cls.driver = webdriver.Chrome()
+
+        # Initialize Chrome with capabilities
+        cls.driver = webdriver.Chrome(desired_capabilities=capabilities)
         cls.driver.implicitly_wait(5)
+
         url = data.URBAN_ROUTES_URL
         if helpers.is_url_reachable(url):
             print("Connected to the Urban Routes server")
         else:
-            print("Cannot connect to Urban Routes. Check the server is on and still running")
-
-    # Each function has a 'self' parameter
+            raise Exception("Cannot connect to Urban Routes. Check the server is on and still running")
 
     def test_set_route(self):
         self.driver.get(data.URBAN_ROUTES_URL)
@@ -42,7 +42,7 @@ class TestUrbanRoutes:
         routes_page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
         phone_number = data.PHONE_NUMBER
         routes_page.set_phone(phone_number)
-        assert routes_page.get_phone() == data.PHONE_NUMBER
+        assert routes_page.get_phone() == phone_number
 
     def test_fill_card(self):
         self.driver.get(data.URBAN_ROUTES_URL)
@@ -67,7 +67,6 @@ class TestUrbanRoutes:
         routes_page.click_blanket_and_handkerchiefs_option()
         assert routes_page.get_blanket_and_handkerchiefs_option_checked()
 
-    # uses a range loop and a pass statement
     def test_order_2_ice_creams(self):
         self.driver.get(data.URBAN_ROUTES_URL)
         routes_page = UrbanRoutesPage(self.driver)
@@ -75,7 +74,7 @@ class TestUrbanRoutes:
         routes_page.select_supportive_plan()
         number_of_ice_creams = 2
         routes_page.add_ice_cream(number_of_ice_creams)
-        assert routes_page.get_amount_of_ice_cream() == 2
+        assert routes_page.get_amount_of_ice_cream() == number_of_ice_creams
 
     def test_car_search_model_appears(self):
         self.driver.get(data.URBAN_ROUTES_URL)
